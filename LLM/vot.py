@@ -12,6 +12,14 @@ def load_stsg(filepath=STSG_PATH):
     with open(filepath, "r") as f:
         return json.load(f)
 
+stsg_data = load_stsg()
+print(f"📂 Loaded {len(stsg_data)} frames from STSG.")
+print(f"🧪 Sample triplets from first frame with data:")
+for f in stsg_data:
+    if f["triplets"]:
+        print(json.dumps(f, indent=2))
+        break
+
 def call_ollama(prompt, model=OLLAMA_MODEL):
     try:
         response = requests.post(OLLAMA_URL, json={
@@ -29,23 +37,32 @@ def call_ollama(prompt, model=OLLAMA_MODEL):
 def identify_targets(question):
     prompt = f"""You are a reasoning assistant.
 Given this question, identify the key object(s) involved or referred to.
-Return a list of object names only.
+Return ONLY a JSON list of object names, like ["cat", "dog"].
+Do NOT return any other structure.
 
 Question: "{question}"
 """
     response = call_ollama(prompt)
 
-    raw_lines = [line.strip("-• ").strip() for line in response.splitlines() if line.strip()]
-    targets = []
+    # Try parsing the response
+    try:
+        parsed = json.loads(response)
 
-    for line in raw_lines:
-        matches = re.findall(r'"(.*?)"', line)
-        if matches:
-            targets.extend(matches)
+        # Handle case where response is {"objects": [...]}
+        if isinstance(parsed, dict) and "objects" in parsed:
+            targets = parsed["objects"]
+        elif isinstance(parsed, list):
+            targets = parsed
         else:
-            targets.append(line)
+            raise ValueError("Unexpected JSON structure.")
 
-    return [t.lower() for t in targets if t], response
+    except Exception as e:
+        print(f"⚠️ Failed to parse response: {e}")
+        parsed = response
+        targets = re.findall(r'"(.*?)"', response)
+
+    targets = [t.lower().strip() for t in targets if t]
+    return targets, parsed
 
 # ------------------------ VoT Step 2: STSG Tracklets ------------------------ #
 def extract_tracklets(stsg_data, targets):
@@ -133,7 +150,7 @@ def vot_pipeline(question, stsg_data, options=None):
     if not tracklets:
         print("⚠️ No relevant scene graph information found for the targets.")
         return {
-            "targets": target_text.strip(),
+            "targets": ", ".join(targets),
             "tracklets": "None found.",
             "observations": "No relevant data to analyze.",
             "answer": "N/A",
@@ -157,7 +174,7 @@ def vot_pipeline(question, stsg_data, options=None):
     verification = verify_answer(final_answer, question, action_obs)
 
     return {
-        "targets": target_text.strip(),
+        "targets": ", ".join(targets),
         "tracklets": tracklet_text.strip(),
         "observations": action_obs.strip(),
         "answer": result.strip(),
@@ -184,4 +201,7 @@ if __name__ == "__main__":
 
     print("\n🧠 Final Output:")
     for key, value in result.items():
-        print(f"\n=== {key.upper()} ===\n{value}")
+        if isinstance(value, (dict, list)):
+            print(f"\n=== {key.upper()} ===\n{json.dumps(value, indent=2)}")
+        else:
+            print(f"\n=== {key.upper()} ===\n{value}")

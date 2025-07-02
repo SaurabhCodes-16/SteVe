@@ -1,0 +1,420 @@
+[
+  {
+    "frame": 0,
+    "triplets": []
+  },
+  {
+    "frame": 5,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 10,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 15,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 20,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 25,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 30,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 35,
+    "triplets": []
+  },
+  {
+    "frame": 40,
+    "triplets": []
+  },
+  {
+    "frame": 45,
+    "triplets": []
+  },
+  {
+    "frame": 50,
+    "triplets": []
+  },
+  {
+    "frame": 55,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 60,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 65,
+    "triplets": []
+  },
+  {
+    "frame": 70,
+    "triplets": []
+  },
+  {
+    "frame": 75,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 80,
+    "triplets": []
+  },
+  {
+    "frame": 85,
+    "triplets": []
+  },
+  {
+    "frame": 90,
+    "triplets": []
+  },
+  {
+    "frame": 95,
+    "triplets": []
+  },
+  {
+    "frame": 100,
+    "triplets": []
+  },
+  {
+    "frame": 105,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 110,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 115,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 120,
+    "triplets": []
+  },
+  {
+    "frame": 125,
+    "triplets": []
+  },
+  {
+    "frame": 130,
+    "triplets": []
+  },
+  {
+    "frame": 135,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 140,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 145,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 150,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 155,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 160,
+    "triplets": []
+  },
+  {
+    "frame": 165,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 170,
+    "triplets": []
+  },
+  {
+    "frame": 175,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 180,
+    "triplets": []
+  },
+  {
+    "frame": 185,
+    "triplets": []
+  },
+  {
+    "frame": 190,
+    "triplets": []
+  },
+  {
+    "frame": 195,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 200,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 205,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 210,
+    "triplets": []
+  },
+  {
+    "frame": 215,
+    "triplets": []
+  },
+  {
+    "frame": 220,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 225,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 230,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_left",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 235,
+    "triplets": []
+  },
+  {
+    "frame": 240,
+    "triplets": []
+  },
+  {
+    "frame": 245,
+    "triplets": []
+  },
+  {
+    "frame": 250,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 255,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_right",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 260,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_up",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 265,
+    "triplets": []
+  },
+  {
+    "frame": 270,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_right",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 275,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_down",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 280,
+    "triplets": [
+      {
+        "subject": "cat",
+        "predicate": "moving_right",
+        "object": null
+      }
+    ]
+  },
+  {
+    "frame": 285,
+    "triplets": []
+  }
+]
