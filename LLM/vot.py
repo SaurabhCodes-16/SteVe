@@ -65,14 +65,27 @@ Question: "{question}"
     return targets, parsed
 
 # ------------------------ VoT Step 2: STSG Tracklets ------------------------ #
+def match_target(target, text):
+    target = target.lower().strip()
+    text = text.lower().strip()
+    if not target or not text:
+        return False
+    if target in text:
+        return True
+    t_stem = target.rstrip('s')
+    text_label = text.split('(')[0].strip().rstrip('s')
+    if t_stem and text_label and (t_stem == text_label or t_stem in text_label or text_label in t_stem):
+        return True
+    return False
+
 def extract_tracklets(stsg_data, targets):
     tracklets = []
     for frame in stsg_data:
         relevant = [
             t for t in frame.get("triplets", [])
             if any(
-                target in (t.get("subject") or "").lower() or
-                target in (t.get("object") or "").lower()
+                match_target(target, t.get("subject") or "") or
+                match_target(target, t.get("object") or "")
                 for target in targets
             )
         ]
@@ -95,35 +108,45 @@ def format_tracklets(tracklets):
 # ------------------------ VoT Step 3: Action Analysis ------------------------ #
 def analyze_actions(tracklet_text, targets):
     target_str = ", ".join(targets)
-    prompt = f"""You are a strict Visual Reasoning Assistant.
+    prompt = f"""You are a Visual Reasoning Assistant.
 
 Here is a list of events involving the following object(s): {target_str}
 
 (These events come directly from a scene graph extracted from a video.)
 
-Do NOT invent or assume anything not present in the triplets.
-Use ONLY the given scene graph to summarize the behavior of the target(s).
+Summarize the behavior and actions of the target(s) based on the scene graph. Note any physical interactions (e.g., overlapping or contact represented by "interacting_with") and movement patterns (e.g. moving towards each other, changing directions).
 
 Scene Graph:
 {tracklet_text}
 
-Q: What is happening in the video? What can be concluded strictly based on this data?
+Q: What is happening in the video? What can be concluded based on this data?
 A:"""
     return call_ollama(prompt)
 
 # ------------------------ VoT Step 4: QA via Ranking ------------------------ #
 def answer_question_with_ranking(question, observations, options):
     opt_text = "\n".join([f"{chr(65+i)}. {opt}" for i, opt in enumerate(options)])
-    prompt = f"""Based on the following observations:
-
+    prompt = f"""You are a QA Ranker.
+Based on the following observations:
 {observations}
 
 Answer the question: "{question}"
 
-Options:
+You MUST choose from the following options:
 {opt_text}
 
-Score each answer from 1-10 with reasoning. Choose the best one."""
+For each option, explain if the physical observations support it, then score it from 1 to 10.
+
+Use the following semantic guidelines:
+- "sitting" or "standing still" means objects are mostly stationary across the entire video (represented by "stationary" predicates and no significant locomotion).
+- "walking parallel" means objects move in the same direction at the same time without intersecting or overlapping (no "interacting_with").
+- "fighting" (or play-fighting) is characterized by objects physically overlapping ("interacting_with") and moving dynamically/erratically in opposite, changing, or colliding directions. For animals (like dogs or cats), physical overlap ("interacting_with") coupled with continuous movement is a direct indicator of fighting/playing.
+
+Choose the option that describes the dominant active event across the video. Do NOT choose "sitting" or "standing still" if the objects are active and interacting for the majority of the video.
+Ensure you ONLY score the options provided above. Do NOT invent new options.
+
+At the very end of your response, write:
+FINAL_ANSWER: <Option Letter>"""
     return call_ollama(prompt)
 
 # ------------------------ VoT Step 5: Answer Verification ------------------------ #
@@ -169,8 +192,20 @@ def vot_pipeline(question, stsg_data, options=None):
         result = call_ollama(f"Answer the question based on:\n{action_obs}\nQuestion: {question}")
 
     print("\n✅ Step 5: Verifying answer...")
-    lines = [line.strip() for line in result.strip().splitlines() if line.strip()]
-    final_answer = lines[-1].strip("[](). ") if lines else "N/A"
+    
+    # Try parsing FINAL_ANSWER from the ranking output
+    match = re.search(r'FINAL_ANSWER:\s*([A-D])', result)
+    if match and options:
+        opt_idx = ord(match.group(1)) - 65
+        if 0 <= opt_idx < len(options):
+            final_answer = f"{match.group(1)}. {options[opt_idx]}"
+        else:
+            final_answer = match.group(1)
+    else:
+        # Fallback to the original line splitting
+        lines = [line.strip() for line in result.strip().splitlines() if line.strip()]
+        final_answer = lines[-1].strip("[](). ") if lines else "N/A"
+        
     verification = verify_answer(final_answer, question, action_obs)
 
     return {
