@@ -126,6 +126,29 @@ The generated [stsg_output.json](STSG/stsg_output.json) records each frame's dyn
 ]
 ```
 
+### Fine-tuning on STAR (scene graph → answer)
+`finetune/` LoRA fine-tunes **Qwen2.5-1.5B-Instruct** to answer multiple-choice video questions from spatio-temporal scene graphs, using the [STAR benchmark](https://bobbywu.com/STAR/) and its ground-truth situation graphs.
+
+| STAR val (1,000 Qs, balanced) | Overall | Interaction | Sequence | Prediction | Feasibility |
+|---|---|---|---|---|---|
+| Zero-shot Qwen2.5-1.5B | 69.6 | 63.2 | 69.2 | 74.4 | 71.6 |
+| + LoRA (6K train Qs, 1 epoch) | **81.6** | 71.2 | 84.0 | 86.0 | 85.2 |
+
+* **Input:** per-keyframe `(subject predicate object)` relations; identical consecutive keyframes merged, at most 24 lines.
+* **Leakage fix:** STAR's graphs also carry action labels, and STAR generates its questions from them. With actions included, zero-shot accuracy was already 95.6%, so they are dropped and the model must infer actions from relations (`--with_actions` restores them).
+* **Training:** LoRA r=16 on all attention/MLP projections (18.5M trainable params), loss on the answer letter only, bf16 + gradient checkpointing, batch 1 × 16 accumulation, lr 2e-4 cosine. Took 117 min on an RTX 4050 Laptop GPU (6 GB) with 5.9 GB peak memory.
+* **Eval:** argmax over the logits of `A`–`D` (no free-form generation).
+* **Caveats:** ground-truth graphs, not SteVe's YOLO graphs; a single seed; a val subset.
+
+```bash
+# download STAR_train.json, STAR_val.json and classes.zip (unzipped) into data/star/
+cd finetune
+python prepare_star.py            # -> data/train.jsonl, data/val.jsonl
+python eval_star.py               # zero-shot baseline
+python train_lora.py              # -> lora_star/
+python eval_star.py --adapter lora_star
+```
+
 ### Inferred Predicates
 * **Spatial Relations:** Calculated relative to object centers and bounding box dimensions. If boxes intersect with an IoU $\ge 0.05$, relation becomes `interacting_with`. Stacking is identified as `on_top_of` / `below`.
 * **Motion Predicates:** Uses a size-relative adaptive displacement threshold (`max(12, max(w, h) * 0.15)`) to filter out minor tracking/detection jitter, explicitly recording active directions and `stationary` states.
