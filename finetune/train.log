@@ -1,10 +1,3 @@
-bitsandbytes library load error: Configured CUDA binary not found at C:\Users\st901\AppData\Local\Programs\Python\Python310\lib\site-packages\bitsandbytes\libbitsandbytes_cuda130.dll
-Traceback (most recent call last):
-  File "C:\Users\st901\AppData\Local\Programs\Python\Python310\lib\site-packages\bitsandbytes\cextension.py", line 290, in <module>
-    lib = get_native_library()
-  File "C:\Users\st901\AppData\Local\Programs\Python\Python310\lib\site-packages\bitsandbytes\cextension.py", line 270, in get_native_library
-    raise RuntimeError(f"Configured CUDA binary not found at {cuda_binary_path}")
-RuntimeError: Configured CUDA binary not found at C:\Users\st901\AppData\Local\Programs\Python\Python310\lib\site-packages\bitsandbytes\libbitsandbytes_cuda130.dll
 `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
 trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
 step 10/375 loss 0.7441 lr 1.11e-04 | 3.3 min, eta 118.7 min | peak mem 5.91 GB
