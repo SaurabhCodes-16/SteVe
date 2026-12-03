@@ -1,0 +1,8 @@
+# STAR annotations (download from the STAR site, ~470 MB)
+data/
+# Generated train/val prompts (rebuild with finetune/prepare_star.py)
+finetune/data/
+# LoRA adapter weights
+finetune/lora_star/
+finetune/watch.ps1
+__pycache__/

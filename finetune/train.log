@@ -1,0 +1,41 @@
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+step 10/375 loss 0.7441 lr 1.11e-04 | 3.3 min, eta 118.7 min | peak mem 5.91 GB
+step 20/375 loss 0.3370 lr 2.00e-04 | 6.6 min, eta 117.0 min | peak mem 5.91 GB
+step 30/375 loss 0.3101 lr 1.99e-04 | 9.4 min, eta 108.2 min | peak mem 5.91 GB
+step 40/375 loss 0.2715 lr 1.98e-04 | 12.6 min, eta 105.5 min | peak mem 5.91 GB
+step 50/375 loss 0.2640 lr 1.96e-04 | 15.3 min, eta 99.6 min | peak mem 5.91 GB
+step 60/375 loss 0.2777 lr 1.93e-04 | 18.3 min, eta 96.1 min | peak mem 5.91 GB
+step 70/375 loss 0.2426 lr 1.90e-04 | 21.6 min, eta 94.0 min | peak mem 5.91 GB
+step 80/375 loss 0.3243 lr 1.85e-04 | 24.7 min, eta 91.0 min | peak mem 5.91 GB
+step 90/375 loss 0.2638 lr 1.81e-04 | 27.6 min, eta 87.5 min | peak mem 5.91 GB
+step 100/375 loss 0.2327 lr 1.75e-04 | 30.9 min, eta 84.9 min | peak mem 5.91 GB
+step 110/375 loss 0.2231 lr 1.69e-04 | 33.8 min, eta 81.4 min | peak mem 5.91 GB
+step 120/375 loss 0.3220 lr 1.62e-04 | 37.0 min, eta 78.7 min | peak mem 5.91 GB
+step 130/375 loss 0.2233 lr 1.55e-04 | 40.1 min, eta 75.5 min | peak mem 5.91 GB
+step 140/375 loss 0.2650 lr 1.48e-04 | 43.2 min, eta 72.5 min | peak mem 5.91 GB
+step 150/375 loss 0.1926 lr 1.40e-04 | 46.1 min, eta 69.2 min | peak mem 5.91 GB
+step 160/375 loss 0.2307 lr 1.32e-04 | 49.1 min, eta 66.0 min | peak mem 5.91 GB
+step 170/375 loss 0.2151 lr 1.23e-04 | 52.0 min, eta 62.7 min | peak mem 5.91 GB
+step 180/375 loss 0.2209 lr 1.14e-04 | 55.0 min, eta 59.6 min | peak mem 5.91 GB
+step 190/375 loss 0.2569 lr 1.06e-04 | 58.0 min, eta 56.5 min | peak mem 5.91 GB
+step 200/375 loss 0.2091 lr 9.69e-05 | 61.0 min, eta 53.4 min | peak mem 5.91 GB
+step 210/375 loss 0.2582 lr 8.81e-05 | 64.1 min, eta 50.4 min | peak mem 5.91 GB
+step 220/375 loss 0.2895 lr 7.95e-05 | 67.3 min, eta 47.4 min | peak mem 5.91 GB
+step 230/375 loss 0.2127 lr 7.09e-05 | 70.5 min, eta 44.4 min | peak mem 5.91 GB
+step 240/375 loss 0.2209 lr 6.26e-05 | 73.7 min, eta 41.5 min | peak mem 5.91 GB
+step 250/375 loss 0.2535 lr 5.46e-05 | 76.9 min, eta 38.4 min | peak mem 5.91 GB
+step 260/375 loss 0.1758 lr 4.70e-05 | 79.9 min, eta 35.4 min | peak mem 5.91 GB
+step 270/375 loss 0.2480 lr 3.97e-05 | 83.4 min, eta 32.4 min | peak mem 5.91 GB
+step 280/375 loss 0.2141 lr 3.30e-05 | 86.6 min, eta 29.4 min | peak mem 5.91 GB
+step 290/375 loss 0.1947 lr 2.67e-05 | 89.7 min, eta 26.3 min | peak mem 5.91 GB
+step 300/375 loss 0.2469 lr 2.10e-05 | 92.7 min, eta 23.2 min | peak mem 5.91 GB
+step 310/375 loss 0.1846 lr 1.59e-05 | 96.1 min, eta 20.1 min | peak mem 5.91 GB
+step 320/375 loss 0.2282 lr 1.15e-05 | 99.0 min, eta 17.0 min | peak mem 5.91 GB
+step 330/375 loss 0.2382 lr 7.74e-06 | 102.3 min, eta 14.0 min | peak mem 5.91 GB
+step 340/375 loss 0.1886 lr 4.71e-06 | 105.3 min, eta 10.8 min | peak mem 5.91 GB
+step 350/375 loss 0.2418 lr 2.41e-06 | 108.5 min, eta 7.7 min | peak mem 5.91 GB
+step 360/375 loss 0.1919 lr 8.70e-07 | 111.7 min, eta 4.7 min | peak mem 5.91 GB
+step 370/375 loss 0.2195 lr 9.68e-08 | 115.0 min, eta 1.6 min | peak mem 5.91 GB
+step 375/375 loss 0.1878 lr 0.00e+00 | 116.6 min, eta 0.0 min | peak mem 5.91 GB
+saved adapter to finetune/lora_star

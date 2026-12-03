@@ -1,0 +1,19 @@
+100/1000 running acc 0.720
+200/1000 running acc 0.700
+300/1000 running acc 0.667
+400/1000 running acc 0.695
+500/1000 running acc 0.690
+600/1000 running acc 0.688
+700/1000 running acc 0.693
+800/1000 running acc 0.688
+900/1000 running acc 0.687
+1000/1000 running acc 0.696
+
+Qwen/Qwen2.5-1.5B-Instruct (zero-shot) on 1000 STAR val questions:
+{
+  "Feasibility": 71.6,
+  "Interaction": 63.2,
+  "Overall": 69.6,
+  "Prediction": 74.4,
+  "Sequence": 69.2
+}

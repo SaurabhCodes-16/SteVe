@@ -1,0 +1,19 @@
+100/1000 running acc 0.810
+200/1000 running acc 0.805
+300/1000 running acc 0.780
+400/1000 running acc 0.790
+500/1000 running acc 0.798
+600/1000 running acc 0.800
+700/1000 running acc 0.809
+800/1000 running acc 0.814
+900/1000 running acc 0.811
+1000/1000 running acc 0.816
+
+Qwen/Qwen2.5-1.5B-Instruct + lora_star on 1000 STAR val questions:
+{
+  "Feasibility": 85.2,
+  "Interaction": 71.2,
+  "Overall": 81.6,
+  "Prediction": 86.0,
+  "Sequence": 84.0
+}

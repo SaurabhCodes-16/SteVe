@@ -1,0 +1,2 @@
+{"model": "Qwen/Qwen2.5-1.5B-Instruct (zero-shot)", "n": 1000, "Feasibility": 71.6, "Interaction": 63.2, "Overall": 69.6, "Prediction": 74.4, "Sequence": 69.2}
+{"model": "Qwen/Qwen2.5-1.5B-Instruct + lora_star", "n": 1000, "Feasibility": 85.2, "Interaction": 71.2, "Overall": 81.6, "Prediction": 86.0, "Sequence": 84.0}
