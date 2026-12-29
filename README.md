@@ -30,8 +30,12 @@ SteVe/
 │   ├── stsg_output.json     # Generated scene graph database (JSON)
 │   ├── yolov8n.pt           # Pretrained YOLOv8 weights
 │   └── *.mp4                # Source video assets (Cat, Yoga, etc.)
-└── LLM/                     # LLM Reasoning Engine
-    └── vot.py               # 5-Step QA reasoning pipeline
+├── LLM/                     # LLM Reasoning Engine
+│   └── vot.py               # 5-Step QA reasoning pipeline
+└── finetune/                # LoRA fine-tuning on the STAR benchmark
+    ├── prepare_star.py      # Builds the train/val files from STAR
+    ├── train_lora.py        # LoRA training
+    └── eval_star.py         # Zero-shot and LoRA evaluation
 ```
 
 ---
@@ -42,6 +46,10 @@ SteVe/
 Install the necessary computer vision, deep learning, and network libraries:
 ```bash
 pip install opencv-python ultralytics requests matplotlib numpy
+```
+Fine-tuning (`finetune/`) also needs:
+```bash
+pip install torch transformers peft
 ```
 
 ### 2. LLM Backend Setup (Ollama)
